@@ -1,0 +1,11 @@
+/* 화면을 막지 않는 보조 패널. 좁으면 아래에서, 넓으면 오른쪽에 뜬다 */
+.panel { position: fixed; inset: auto 0 0; margin: 0; inline-size: 100%; max-inline-size: none; block-size: 80svh; max-block-size: none; padding: var(--space-4); padding-block-end: max(var(--space-4), env(safe-area-inset-bottom)); border: 1px solid var(--color-control); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 2rem rgb(0 0 0 / 0.2); }
+.panel:popover-open { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-3); }
+.log { overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; display: grid; gap: var(--space-3); align-content: start; }
+.msg { max-inline-size: 92%; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-sunken); white-space: pre-wrap; overflow-wrap: anywhere; scroll-snap-align: end; }
+.msg[data-me] { justify-self: end; background: var(--color-primary); color: var(--color-on-primary); }
+.msg ul { white-space: normal; }
+.ask { display: flex; gap: var(--space-2); }
+.ask input { flex: 1; }
+@media (width >= 37.5rem) { .panel { inset: calc(var(--header-size) + var(--space-3)) var(--space-3) var(--space-3) auto; inline-size: min(25rem, calc(100% - 2 * var(--space-3))); block-size: auto; border-radius: var(--radius-lg); } }
+@media (width >= 37.5rem) and (height < 30rem) { .panel { inset-block-start: var(--space-2); } }

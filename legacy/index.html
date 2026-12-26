@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전국 규제지도</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><h1>전국 규제지도</h1><p id="stamp"></p>
+<nav role="tablist"><button data-view="map" class="on">지도</button><button data-view="rank">순위표</button><button data-view="changes">변동 이력</button><button data-view="cases">민원사례</button></nav></header>
+<section class="bar" id="bar" aria-label="조건">
+<div class="chips" id="presets" role="group" aria-label="업종 선택"></div>
+<div class="row"><label>분야<select id="field"><option value="">업종 기준</option></select></label><label>시·도<select id="sido"><option value="">전국</option></select></label>
+<label class="grow">지자체 찾기<input id="find" list="names" placeholder="예: 수원시, 부산 중구" autocomplete="off"></label><datalist id="names"></datalist><button id="custom">항목 직접 고르기</button></div></section>
+<main id="main"><section id="v-map" class="split"><div class="card mapbox"><div class="maphead"><h2 id="title"></h2><div id="legend" class="legend"></div></div><button id="back" hidden>전국 보기</button><svg id="map" role="img" aria-label="지자체별 규제 등급 지도"></svg><p class="note">청록색일수록 기업친화적, 주황색일수록 규제가 강합니다. 228곳 상대평가입니다.</p></div><aside class="card" id="side"></aside></section>
+<section id="v-rank" class="card" hidden></section><section id="v-changes" class="card" hidden></section><section id="v-cases" class="card" hidden></section></main>
+<div id="tip" hidden></div>
+<dialog id="pick"><form method="dialog"><h2>비교할 항목 고르기</h2><p class="note">고른 항목만으로 순위와 등급을 다시 계산합니다.</p><div id="picklist"></div><div class="actions"><button value="cancel">취소</button><button value="ok" class="primary">적용</button></div></form></dialog>
+<button id="chatopen" class="primary">궁금한 점 물어보기</button>
+<section id="chat" class="card" hidden aria-label="챗봇"><div class="chathead"><h2>규제 물어보기</h2><button id="chatclose" aria-label="닫기">닫기</button></div><div id="log" aria-live="polite"></div><form id="ask"><input id="q" maxlength="500" placeholder="예: 태양광 하기 좋은 곳은 어디야?" autocomplete="off"><button class="primary">보내기</button></form><p class="note">저장된 평가자료와 조례를 바탕으로 한 안내이며 법률 자문이 아닙니다. 개인정보는 적지 마세요.</p></section>
+<footer>평가 기준: 경제활동친화성 평가기준표 57개 항목. 결과는 참고자료이며, 실제 인허가는 해당 지자체에 확인하세요. 자료: 법제처 국가법령정보, 대한상공회의소.</footer>
+<script src="/app.js" type="module"></script></body></html>

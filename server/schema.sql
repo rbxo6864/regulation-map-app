@@ -1,0 +1,12 @@
+create table agencies(id text primary key,name text unique,sido text,sigungu text,pub_score real,pub_rank int,pub_grade text);
+create table items(code text primary key,field int,field_name text,name text,weight real,criteria text,text_kw text,law_kw text,excl_kw text,prompt text,ord int);
+create table results(agency text,code text,value text,published_grade text,law_name text,clause text,reason text,evidence text,law_id text,mst text,law_date text,source text,updated_at text,primary key(agency,code));
+create index results_law on results(law_id);
+create table history(id integer primary key,agency text,code text,old_value text,new_value text,law_name text,law_date text,reason text,source text,at text default (datetime('now','localtime')));
+create table holds(id integer primary key,agency text,code text,law_name text,mst text,value text,clause text,why text,at text default (datetime('now','localtime')),done int default 0,unique(agency,code,mst));
+create table seen(mst text,code text,primary key(mst,code));
+create table pending(mst text primary key,row text,eff text);
+create table complaints(id integer primary key,law_type text,law text,raw text,draft text,agency text,field int,title text,published int default 0,reviewed_at text);
+create table sentiment(agency text primary key,year int,score real,grade text);
+create table llm_usage(id integer primary key,at text default (datetime('now','localtime')),purpose text,model text,input int,output int,cache_read int,cache_write int,cost real);
+create table meta(k text primary key,v text);

@@ -1,0 +1,14 @@
+.box { position: relative; inline-size: 100%; max-inline-size: calc(var(--ratio) * (100dvh - 9rem)); margin-inline: auto; aspect-ratio: var(--ratio); container-type: inline-size; overflow: hidden; border-radius: var(--radius); }
+.svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.svg path { stroke: var(--color-surface); stroke-width: 1; vector-effect: non-scaling-stroke; fill: var(--grade-b); cursor: pointer; }
+.svg [data-g="S"] { fill: var(--grade-s); } .svg [data-g="A"] { fill: var(--grade-a); } .svg [data-g="C"] { fill: var(--grade-c); } .svg [data-g="D"] { fill: var(--grade-d); }
+.svg [data-off] { opacity: 0.18; }
+.svg path:hover, .svg path[data-on] { stroke: var(--color-text); stroke-width: 2.5; }
+/* 이름표: 좁으면 등급 글자만, 넓으면 이름까지 */
+.tag { position: absolute; translate: -50% -50%; pointer-events: none; font-size: 0.75rem; line-height: 1.15; text-align: center; white-space: nowrap; color: var(--color-text); font-weight: 600; text-shadow: 0 0 3px var(--color-surface), 0 0 3px var(--color-surface), 0 0 2px var(--color-surface); }
+.tag span { display: none; }
+@container (width >= 34rem) { .tag span { display: inline; } }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
+.legend i { inline-size: 0.9rem; block-size: 0.9rem; border-radius: 3px; border: 1px solid var(--color-control); }
+.tip { position: fixed; inset: 0 auto auto 0; margin: 0; padding: var(--space-1) var(--space-3); border: 0; border-radius: var(--radius); background: var(--color-text); color: var(--color-bg); font-size: var(--text-s); pointer-events: none; }

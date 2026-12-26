@@ -1,0 +1,34 @@
+{
+  "name": "regulation-map-app",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.js dev",
+    "build": "next build",
+    "start": "node scripts/serve.js start",
+    "start:old": "node --env-file-if-exists=.env server/index.js",
+    "typecheck": "tsc --noEmit",
+    "map": "node scripts/build_map.js",
+    "import": "python scripts/import_data.py",
+    "update": "node --env-file-if-exists=.env server/update.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "next": "16.5",
+    "react": "19.3",
+    "react-dom": "19.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axe-core": "^4.14.1",
+    "mapshaper": "^0.8.32",
+    "typescript": "^7.1.2"
+  }
+}
