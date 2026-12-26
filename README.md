@@ -49,7 +49,17 @@ Node 24 이상이 필요하다.
 - 민원사례 원문에는 이름·연락처·회사명이 있다. `data/` 는 저장소나 공개 폴더에 올리지 않는다
 - 처음부터 다시 만들기: `scripts/extract_corpus.py` 다음 `scripts/import_data.py`. DB 가 이미 있으면 덮어쓰지 않고 멈춘다
 
-## 인터넷 공개
+## Vercel (보기 전용)
+
+Vercel 에서는 저절로 보기 전용이 된다. 관리 화면·직접 수정·자동 갱신은 없고 `db-public/regmap.db` 만 읽는다.
+
+1. 이 컴퓨터에서 값을 고치거나 민원을 공개한 뒤 `npm run build:public`. 공개해도 되는 열만 골라 담으므로 민원 원문은 들어가지 않는다
+2. `db-public/regmap.db` 를 커밋하고 올리면 다시 배포된다
+3. 챗봇을 AI 로 쓰려면 Vercel 환경 변수에 `ANTHROPIC_API_KEY` 만 넣는다. 이용 한도가 서버마다 따로 세어지므로 Claude Console 에서 월 사용 한도를 꼭 건다
+
+이 컴퓨터에서 미리 보기: `PUBLIC_ONLY=1` 로 `npm start`
+
+## 인터넷 공개 (전체 기능)
 
 앱은 기본으로 이 컴퓨터에서만 열린다. 공개할 때는 HTTPS 를 처리하는 프록시(nginx, Caddy 등) 뒤에 두고 `TRUST_PROXY=1` 로 둔다. 이 값이 없으면 모든 이용자가 한 사람으로 세어져 챗봇 한도가 금방 찬다.
 

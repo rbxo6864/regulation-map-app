@@ -7,6 +7,7 @@ data/
 next-env.d.ts
 *.tsbuildinfo
 *.db
+!db-public/regmap.db
 *.db-*
 *.log
 .claude/

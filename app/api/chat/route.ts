@@ -1,4 +1,5 @@
 import { chat } from "@/server/chat.js";
+import { PROXIED } from "@/server/mode.js";
 import { clientKey, limit, LimitError } from "@/server/limits";
 const fail = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 export async function POST(req: Request) {
@@ -9,7 +10,7 @@ export async function POST(req: Request) {
   let b: any; try { b = JSON.parse(text); } catch { return fail("형식이 올바르지 않습니다", 400); }
   const q = typeof b?.question === "string" ? b.question.trim() : ""; if (!q || q.length > 500) return fail("질문은 1~500자로 적어 주세요", 400);
   try {
-    const who = clientKey(req.headers), proxied = process.env.TRUST_PROXY === "1";
+    const who = clientKey(req.headers), proxied = PROXIED;
     limit(`chat:${who}`, proxied ? 10 : 60, 60_000, "질문이 너무 잦습니다. 1분 뒤 다시 물어봐 주세요");
     if (proxied) limit(`chatday:${who}`, Number(process.env.CHAT_PER_IP_DAILY || 50), 864e5, "오늘 질문 한도를 다 쓰셨습니다");
     limit("chatall", Number(process.env.CHAT_DAILY_CAP || 1000), 864e5, "오늘 챗봇 이용량이 모두 찼습니다. 지도와 표는 계속 쓸 수 있습니다");

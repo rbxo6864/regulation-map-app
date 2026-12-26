@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "node scripts/serve.js dev",
@@ -12,6 +12,7 @@
     "start": "node scripts/serve.js start",
     "start:old": "node --env-file-if-exists=.env server/index.js",
     "typecheck": "tsc --noEmit",
+    "build:public": "node scripts/build_public.js",
     "map": "node scripts/build_map.js",
     "import": "python scripts/import_data.py",
     "update": "node --env-file-if-exists=.env server/update.js",

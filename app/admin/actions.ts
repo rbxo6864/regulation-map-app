@@ -9,7 +9,7 @@ import { clientKey } from "@/server/limits";
 import { lawReady } from "@/server/law.js";
 import { llmReady } from "@/server/llm.js";
 import { update } from "@/server/update.js";
-import { requireAdmin } from "./auth";
+import { onlyFull, requireAdmin } from "./auth";
 const str = (f: FormData, k: string) => { const v = f.get(k); return typeof v === "string" ? v : ""; };
 async function guarded(fn: () => string): Promise<State> {
   await requireAdmin();
@@ -17,6 +17,7 @@ async function guarded(fn: () => string): Promise<State> {
   catch (e) { if (e instanceof Invalid) return { ok: false, msg: e.message }; console.error("관리:", (e as Error).message); return { ok: false, msg: "저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요" }; }
 }
 export async function login(_: State, f: FormData): Promise<State> {
+  onlyFull();
   const err = checkPassword(str(f, "password"), clientKey(await headers()));
   if (err) return { ok: false, msg: err };
   (await cookies()).set(COOKIE, newToken(), { httpOnly: true, sameSite: "strict", secure: process.env.TRUST_PROXY === "1", path: "/", maxAge: HOURS * 3600 });

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/Nav";
 import { ChatPanel } from "@/components/ChatPanel";
+import { READ_ONLY } from "@/server/mode.js";
 import { llmReady } from "@/server/llm.js";
 import s from "@/components/scaffold.module.css";
 import "./globals.css";
@@ -17,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className={s.head}><Link className={s.brand} href="/">전국 규제지도</Link><ChatPanel ai={llmReady()} /></header>
         <Nav />
         <main id="main" className={s.main} tabIndex={-1}>{children}</main>
-        <footer className={`${s.foot} muted`}><span>참고자료이며 실제 인허가는 해당 지자체에 확인하세요. 자료: 법제처 국가법령정보, 대한상공회의소</span><Link className="link" style={{ minInlineSize: "var(--target-size)" }} href="/admin">관리</Link></footer>
+        <footer className={`${s.foot} muted`}><span>참고자료이며 실제 인허가는 해당 지자체에 확인하세요. 자료: 법제처 국가법령정보, 대한상공회의소</span>{!READ_ONLY && <Link className="link" style={{ minInlineSize: "var(--target-size)" }} href="/admin">관리</Link>}</footer>
       </div>
     </body></html>
   );
